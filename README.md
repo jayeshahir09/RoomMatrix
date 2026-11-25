@@ -164,6 +164,35 @@ RoomMatrix completely eliminates this risk:
 }
 ```
 
+#### 4. Login (Mobile Number & Password)
+- **Endpoint**: `POST /api/auth/login`
+- **Request Body**:
+```json
+{
+  "mobileNumber": "9876543210",
+  "password": "StrongPassword123!"
+}
+```
+- **Response** (`200 OK`):
+  - **Headers**: `Set-Cookie: refreshToken=...; HttpOnly; Path=/; SameSite=Lax`
+  - **Body**:
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1Ni...",
+  "tokenType": "Bearer",
+  "firstName": "John",
+  "lastName": "Doe",
+  "fullName": "John A Doe",
+  "email": "john.doe@example.com",
+  "mobileNumber": "9876543210",
+  "gender": "MALE",
+  "roles": ["TENANT"],
+  "roleReferences": {
+    "TENANT": null
+  }
+}
+```
+
 ---
 
 ## 🛡️ Security & Clean Architecture
@@ -197,6 +226,8 @@ JWT_ACCESS_EXPIRATION=900000
 JWT_REFRESH_EXPIRATION=604800000
 ```
 
+> **Note (Development OTP)**: Registration OTPs are logged directly to the backend console via `ConsoleWhatsAppService` for local development and testing.
+
 ### 2. Run Backend
 ```bash
 cd backend
@@ -223,8 +254,8 @@ Frontend runs on [http://localhost:3000](http://localhost:3000) and Backend runs
 ## 🧪 Testing Summary
 
 The backend features comprehensive automated test coverage across all layers:
-- **`AuthControllerTest`** (8 tests): Complete MockMvc testing of HTTP status codes, validation constraints, and cookie handling.
-- **`AuthServiceTest`** (8 tests): Comprehensive unit testing of OTP generation, WhatsApp dispatch, user lifecycle, and race condition prevention.
+- **`AuthControllerTest`** (12 tests): Complete MockMvc testing of HTTP status codes, validation constraints, login, OTP verification, and cookie handling.
+- **`AuthServiceTest`** (11 tests): Comprehensive unit testing of OTP generation, WhatsApp dispatch, user lifecycle, mobile login, and race condition prevention.
 - **`JwtServiceTest`** (10 tests): Verification of token generation, signature validation, type claims, and expiration.
 
 ---
