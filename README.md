@@ -222,7 +222,7 @@ Frontend runs on [http://localhost:3000](http://localhost:3000) and Backend runs
 
 ## 🧪 Testing Summary
 
-The backend features test-driven development (TDD) coverage across all layers:
+The backend features comprehensive automated test coverage across all layers:
 - **`AuthControllerTest`** (8 tests): Complete MockMvc testing of HTTP status codes, validation constraints, and cookie handling.
 - **`AuthServiceTest`** (8 tests): Comprehensive unit testing of OTP generation, WhatsApp dispatch, user lifecycle, and race condition prevention.
 - **`JwtServiceTest`** (10 tests): Verification of token generation, signature validation, type claims, and expiration.
